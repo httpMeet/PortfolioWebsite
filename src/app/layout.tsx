@@ -28,10 +28,6 @@ export const metadata: Metadata = {
     google: "OHMIsj_nvwMfAEkak2uluSanP3iz1ZHv-iPWFjSOnKU",
   },
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     title: "Meet Gandhi | Laravel Backend Developer",
     description:

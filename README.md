@@ -4,7 +4,7 @@ A modern, responsive portfolio website showcasing my skills, projects, and exper
 
 ## Live Demo
 
-Check out the live website: [Meet Gandhi's Portfolio](https://portfolio-website-meet-gandhis-projects-176fb241.vercel.app/)
+Check out the live website: [Meet Gandhi's Portfolio](https://gandhimeet.vercel.app/)
 
 ## Features
 
@@ -18,53 +18,37 @@ Check out the live website: [Meet Gandhi's Portfolio](https://portfolio-website-
 
 ## Technologies Used
 
-- React.js
-- JavaScript
-- HTML5
-- CSS3
-- Parcel (for bundling)
-- React Router (for navigation)
-- Font Awesome (for icons)
+- Next.js App Router
+- React and TypeScript
+- Tailwind CSS
+- Lucide React
 
 ## Getting Started
 
-### Prerequisites
+Use Node.js 24 (see `.nvmrc`) and npm.
 
-- Node.js (v14 or higher)
-- npm (v6 or higher)
+```bash
+git clone https://github.com/httpMeet/PortfolioWebsite.git
+cd PortfolioWebsite
+npm ci
+npm run dev
+```
 
-### Installation
-
-1. Clone the repository
-   ```
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
-   ```
-
-2. Install dependencies
-   ```
-   npm install
-   ```
-
-3. Start the development server
-   ```
-   npm start
-   ```
-
-4. Open [http://localhost:1234](http://localhost:1234) to view it in the browser
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Building for Production
 
-```
-npm run build
-```
+Stop the development server, then build and serve the optimized Next.js app locally.
 
-This will create a `dist` folder with optimized production build.
+```bash
+npm run build
+npm start
+```
 
 ## Deployment
 
 The site is currently deployed on Vercel at:
-[https://portfolio-website-meet-gandhis-projects-176fb241.vercel.app/](https://portfolio-website-meet-gandhis-projects-176fb241.vercel.app/)
+[https://gandhimeet.vercel.app/](https://gandhimeet.vercel.app/)
 
 ## Contact
 
@@ -74,4 +58,4 @@ The site is currently deployed on Vercel at:
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the [MIT License](https://opensource.org/license/mit).
