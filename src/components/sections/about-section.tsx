@@ -52,11 +52,19 @@ export function AboutSection() {
       accentColor: "text-blue-400",
     },
     {
-      category: "Frontend",
+      category: "Web & Desktop",
       icon: Code2,
       isPrimary: false,
-      description: "Interactive client UIs & state management",
-      skills: ["JavaScript", "AJAX", "React.js", "Bootstrap", "Tailwind CSS"],
+      description: "Interactive interfaces for web and desktop apps",
+      skills: [
+        "JavaScript",
+        "AJAX",
+        "React.js",
+        "Next.js",
+        "Electron.js",
+        "Bootstrap",
+        "Tailwind CSS",
+      ],
       colSpan: "col-span-1 md:col-span-1 lg:col-span-1",
       color: "from-slate-900/90 to-slate-900/60 border-slate-800/80",
       accentColor: "text-purple-400",
@@ -75,13 +83,22 @@ export function AboutSection() {
 
   const timelineItems = [
     {
+      title: "Zealous System",
+      role: "PHP Trainee",
+      period: "Sep 2026 - Present",
+      type: "Experience",
+      icon: Briefcase,
+      description:
+        "Developing backend applications with PHP and Laravel while expanding my skills in web development (React.js and Next.js) and desktop development (Electron.js).",
+    },
+    {
       title: "Simform Software LLP",
       role: "Trainee Engineer",
       period: "Jan 2026 - July 2026",
       type: "Experience",
       icon: Briefcase,
       description:
-        "Trainee Engineer focusing on enterprise backend architecture, Laravel framework standards, clean code practices, and scalable software solutions.",
+        "Trained in backend development with Laravel, with an emphasis on writing maintainable code and designing scalable enterprise applications.",
     },
     {
       title: "B.E. Computer Science",
@@ -90,7 +107,7 @@ export function AboutSection() {
       type: "Education",
       icon: GraduationCap,
       description:
-        "Bachelor of Engineering in Computer Science focusing on relational database management, data structures, algorithms, and web engineering.",
+        "Studied data structures and algorithms alongside relational database management and web application development.",
     },
     {
       title: "Diploma in Computer Engineering",
@@ -99,7 +116,7 @@ export function AboutSection() {
       type: "Education",
       icon: GraduationCap,
       description:
-        "Diploma in Computer Engineering covering core computer science principles, networking, object-oriented programming, and web development fundamentals.",
+        "Built a foundation in object-oriented programming, computer networking, and web development.",
     },
   ];
 
@@ -201,7 +218,7 @@ export function AboutSection() {
             <span className="uppercase tracking-wider font-semibold">Career &amp; Education Timeline</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
             {timelineItems.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -213,7 +230,7 @@ export function AboutSection() {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   className="rounded-2xl border border-slate-800/80 bg-slate-900/80 p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 hover:border-slate-700/80 w-full min-w-0"
                 >
-                  <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 text-xs font-mono text-rose-400">
                       <Icon className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                       <span>{item.type}</span>
