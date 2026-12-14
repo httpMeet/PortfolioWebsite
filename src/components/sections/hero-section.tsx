@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { CTAButton } from "@/components/ui/cta-button";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/data/site";
-import { ArchitectureDiagram } from "./architecture-diagram";
+import { RequestTeaser } from "./architecture-diagram";
 import { FileText, Github, ArrowDown, Award, Code2, Layers, Cpu } from "lucide-react";
 
 export function HeroSection() {
@@ -170,14 +170,14 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Premium Animated Architecture Diagram */}
+          {/* Right Column: Request demo teaser */}
           <motion.div
             initial={{ opacity: 0.8, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.15 }}
             className="lg:col-span-5 pt-2 lg:pt-0 w-full min-w-0"
           >
-            <ArchitectureDiagram />
+            <RequestTeaser />
           </motion.div>
         </div>
 

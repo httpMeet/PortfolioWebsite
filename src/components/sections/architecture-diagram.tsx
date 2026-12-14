@@ -1,144 +1,187 @@
 "use client";
 
-import React from "react";
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import {
-  Smartphone,
-  Server,
-  ShieldCheck,
-  Database,
-  Layers,
-  Cloud,
-  Sparkles,
-  CheckCircle2,
+  Cloud, Cpu, Database, FileBarChart, Layers, Play,
+  Server, ShieldCheck, Sparkles, type LucideIcon,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import styles from "./request-demo.module.css";
 
-export function ArchitectureDiagram() {
-  const pipeline = [
-    {
-      step: "01",
-      title: "Flutter / React",
-      subtitle: "Client Interfaces & Apps",
-      icon: Smartphone,
-      color: "text-sky-400",
-      bgColor: "bg-sky-950/40 border-sky-800/50",
-    },
-    {
-      step: "02",
-      title: "Laravel API",
-      subtitle: "REST Controllers & Router",
-      icon: Server,
-      color: "text-rose-400",
-      bgColor: "bg-rose-950/50 border-rose-800/60",
-    },
-    {
-      step: "03",
-      title: "Authentication",
-      subtitle: "Sanctum Tokens & Auth",
-      icon: ShieldCheck,
-      color: "text-emerald-400",
-      bgColor: "bg-emerald-950/40 border-emerald-800/50",
-    },
-    {
-      step: "04",
-      title: "PostgreSQL",
-      subtitle: "Relational DB & Indexing",
-      icon: Database,
-      color: "text-blue-400",
-      bgColor: "bg-blue-950/40 border-blue-800/50",
-    },
-    {
-      step: "05",
-      title: "Redis Queue",
-      subtitle: "Async Background Jobs",
-      icon: Layers,
-      color: "text-amber-400",
-      bgColor: "bg-amber-950/40 border-amber-800/50",
-    },
-    {
-      step: "06",
-      title: "Azure Blob Storage",
-      subtitle: "Cloud Asset Storage",
-      icon: Cloud,
-      color: "text-cyan-400",
-      bgColor: "bg-cyan-950/40 border-cyan-800/50",
-    },
-    {
-      step: "07",
-      title: "AI Service",
-      subtitle: "LLM Pipeline & Models",
-      icon: Sparkles,
-      color: "text-purple-400",
-      bgColor: "bg-purple-950/40 border-purple-800/50",
-    },
-    {
-      step: "08",
-      title: "Response",
-      subtitle: "Structured JSON Output",
-      icon: CheckCircle2,
-      color: "text-emerald-400",
-      bgColor: "bg-emerald-950/50 border-emerald-700/60",
-    },
-  ];
-
+export function RequestTeaser() {
   return (
-    <div className="relative w-full max-w-full rounded-2xl border border-white/10 bg-slate-900/85 p-3.5 sm:p-5 backdrop-blur-xl shadow-2xl shadow-rose-950/20 overflow-hidden">
-      {/* Visual Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3.5 w-full">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
-          <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-          <span className="text-[10px] sm:text-xs font-mono text-slate-400 font-medium truncate">
-            system_architecture.pipeline
-          </span>
-        </div>
-        <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 text-[10px] sm:text-[11px] font-mono text-rose-400 border border-rose-900/50 shrink-0">
-          <span>Laravel Backend Flow</span>
-        </div>
+    <a href="#request-demo" className="group block rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-7 hover:border-rose-400/60 focus-visible:outline-rose-400">
+      <div className="flex flex-wrap gap-2 justify-between font-mono text-xs text-slate-300">
+        <span className="text-rose-300">Interactive simulation</span>
+        <span>POST /api/reports</span>
       </div>
-
-      {/* Pipeline Steps Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 relative w-full">
-        {pipeline.map((item, index) => {
-          const Icon = item.icon;
-          return (
-            <motion.div
-              key={item.step}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.03 }}
-              className={`flex items-start gap-2.5 p-2.5 rounded-xl border transition-all w-full min-w-0 ${item.bgColor}`}
-            >
-              <div className="p-1.5 rounded-lg bg-slate-900/80 border border-white/10 shrink-0 mt-0.5">
-                <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${item.color}`} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-1 w-full">
-                  <span className="text-xs font-semibold text-slate-100 leading-snug break-words whitespace-normal">
-                    {item.title}
-                  </span>
-                  <span className="text-[9px] font-mono text-slate-400 shrink-0 ml-1">
-                    {item.step}
-                  </span>
-                </div>
-                <div className="text-[10px] font-mono text-slate-400 leading-normal break-words whitespace-normal mt-0.5">
-                  {item.subtitle}
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
+      <div aria-hidden="true" className="flex items-center py-7 sm:py-12">
+        {[FileBarChart, Server, Layers, Cloud].map((Icon, i) => (
+          <div key={i} className="flex items-center flex-1 last:flex-none">
+            <span className="rounded-xl border border-rose-300/25 bg-rose-400/10 p-2 sm:p-3 text-rose-300 shadow-[0_0_35px_#fb71851a]">
+              <Icon size={21} />
+            </span>
+            {i < 3 && <div className="h-px flex-1 bg-gradient-to-r from-rose-400/30 via-rose-300 to-rose-400/30" />}
+          </div>
+        ))}
       </div>
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">Watch a request</h2>
+          <p className="mt-1 text-sm text-slate-400">Follow a report from click to cloud.</p>
+        </div>
+        <Play className="shrink-0 rounded-full bg-rose-500 p-3 text-white group-hover:bg-rose-600" size={44} fill="currentColor" />
+      </div>
+    </a>
+  );
+}
 
-      {/* Visual Pipeline Footer */}
-      <div className="mt-3.5 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-slate-400 w-full">
-        <span className="flex items-center gap-1.5 text-emerald-400 shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Production Architecture
-        </span>
-        <span className="text-slate-400 shrink-0">Cloud &amp; Microservices</span>
+// Progress includes the viewport before the sticky section starts (0–20%).
+const scenes = [
+  [.00, "Dashboard", "Generate a report or keep scrolling."],
+  [.30, "Network", "The dashboard sends a request to Laravel."],
+  [.345, "Backend", "Laravel routes the request."],
+  [.39, "Backend", "Sanctum verifies access."],
+  [.45, "Backend", "PostgreSQL records job 42."],
+  [.51, "Queue", "Laravel queues the job in Redis."],
+  [.57, "Queue", "The API responds before work begins."],
+  [.64, "Background", "A separate worker picks up job 42."],
+  [.70, "Background", "The worker calls the AI service."],
+  [.76, "Background", "The worker saves the report to Azure Blob Storage."],
+  [.83, "Dashboard", "The dashboard checks job 42."],
+  [.91, "Dashboard", "The completed report is available."],
+] as const;
+
+type Service = [LucideIcon, string];
+const api: Service[] = [[Server, "Laravel"], [ShieldCheck, "Sanctum"], [Database, "PostgreSQL"]];
+const jobs: Service[] = [[Cpu, "Worker"], [Sparkles, "AI service"], [Cloud, "Azure Blob Storage"]];
+
+function Connector({ progress, at }: { progress: MotionValue<number>; at: number }) {
+  const length = useTransform(progress, [at - .025, at], ["0%", "100%"]);
+  const opacity = useTransform(progress, [at - .025, at - .021, at - .004, at], [0, 1, 1, 0]);
+  return (
+    <div className={styles.wire} aria-hidden="true">
+      <motion.div className={styles.signal} style={{ width: length }}>
+        <motion.span style={{ opacity }} />
+      </motion.div>
+    </div>
+  );
+}
+
+function Pipeline({ stage, progress }: { stage: number; progress: MotionValue<number> }) {
+  const background = stage >= 7;
+  const first = background ? 7 : 2;
+  return (
+    <div className={styles.pipeline} data-worker={background}>
+      <p className={styles.eyebrow}>{background ? "After 202 Accepted · Job 42" : "POST /api/reports"}</p>
+      <div className={styles.chain}>
+        {(background ? jobs : api).map(([Icon, label], index) => (
+          <div key={label} className={styles.hop}>
+            {index > 0 && <Connector at={scenes[first + index][0]} progress={progress} />}
+            <div className={styles.node} data-active={stage === first + index}>
+              <Icon aria-hidden="true" />
+              {label}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
+  );
+}
+
+function Dashboard({ stage, progress, generate }: {
+  stage: number;
+  progress: MotionValue<number>;
+  generate: () => void;
+}) {
+  const press = useTransform(progress, [.265, .286, .299], [1, .92, 1]);
+  return (
+    <div className={styles.dashboard}>
+      <div className={styles.chart} aria-hidden="true">
+        {[29, 48, 39, 63, 50, 74, 63, 94, 82, 100].map((height, i) =>
+          <span key={i} style={{ height: height + "%" }} />)}
+      </div>
+      <h3>{stage === 0 ? "Monthly report" : stage === 10 ? "Report queued" : "Report ready"}</h3>
+      {stage === 0 ? (
+        <motion.button type="button" onClick={generate} style={{ scale: press }} className={styles.action}>
+          Generate report
+        </motion.button>
+      ) : (
+        <div className={styles.result}>
+          <code>GET /api/reports/42</code>
+          {stage === 11 && <>
+            <strong>200 OK</strong>
+            <code>{'{"id":42,"status":"ready"}'}</code>
+          </>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function RequestDemo() {
+  const track = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start end", "end end"] });
+  const hinge = useTransform(scrollYProgress, [.19, .24], [89, 0]);
+  const [stage, setStage] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", value => {
+    setStage(scenes.reduce<number>((current, [at], i) => value >= at ? i : current, 0));
+  });
+
+  function generate() {
+    const rect = track.current!.getBoundingClientRect();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: window.scrollY + rect.top - window.innerHeight + rect.height * .32,
+      behavior: reduced ? "instant" : "smooth",
+    });
+  }
+
+  return (
+    <section id="request-demo" ref={track} className={styles.track} aria-label="Watch a request">
+      <div className={styles.sticky}>
+        <div className={styles.laptop}>
+          <motion.div className={styles.lid} style={{ rotateX: hinge }}>
+            <div className={styles.display} data-scene={stage}>
+              <div className={styles.bar}>
+                <span><FileBarChart size={18} />{scenes[stage][1]}</span>
+                <span>Interactive simulation</span>
+              </div>
+              <div className={styles.content}>
+                {stage === 0 || stage >= 10 ? (
+                  <Dashboard stage={stage} progress={scrollYProgress} generate={generate} />
+                ) : stage === 1 ? (
+                  <div className={styles.network}>
+                    <p className={styles.eyebrow}>Network activity</p>
+                    <code><b>POST</b> /api/reports</code>
+                    <span>Request sent</span>
+                  </div>
+                ) : stage === 5 || stage === 6 ? (
+                  <div className={styles.queue}>
+                    <Layers />
+                    <h3>Redis</h3>
+                    <p>Job 42 queued</p>
+                    <code>{stage === 5 ? "Awaiting response" : "202 Accepted"}</code>
+                  </div>
+                ) : (
+                  <Pipeline stage={stage} progress={scrollYProgress} />
+                )}
+              </div>
+              <div className={styles.footer}>
+                <p>{scenes[stage][2]}</p>
+                <div className={styles.meter} aria-hidden="true">
+                  {scenes.map((_, i) => <span key={i} data-complete={i <= stage} />)}
+                </div>
+                <div>
+                  <span>{stage === 0 ? "No real API calls, credentials or services." : "Scroll to explore"}</span>
+                  <a href="#projects">Projects</a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+          <div className={styles.base} />
+        </div>
+      </div>
+    </section>
   );
 }
