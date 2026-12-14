@@ -50,6 +50,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: `${project.title} | Meet Gandhi Case Study`,
     description: project.shortDescription,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
   };
 }
 
