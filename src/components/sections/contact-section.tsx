@@ -58,7 +58,7 @@ export function ContactSection() {
             className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-4 w-full"
           >
             <CTAButton
-              href={`mailto:${siteConfig.links.email}`}
+              href={siteConfig.links.email}
               variant="laravel"
               icon={<Mail className="w-4 h-4 text-white" />}
               className="shadow-lg shadow-rose-950/50 hover:shadow-rose-900/60 font-semibold"

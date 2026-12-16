@@ -42,7 +42,7 @@ export function Footer() {
             </a>
 
             <a
-              href={`mailto:${siteConfig.links.email}`}
+              href={siteConfig.links.email}
               className="p-2 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-rose-400 transition-colors"
               title="Send Email"
             >
